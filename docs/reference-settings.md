@@ -609,7 +609,7 @@ This section holds feature extension packs, such as the one [Stem Separation](st
 
 ## General { #general-page }
 
-The **General** page covers how Waveform behaves day to day: your name, what happens at launch, editing defaults, metering, MIDI, mixing defaults, mouse behaviour, plugin windows, saving, and track inputs. Most of its settings are defaults for new clips, tracks and projects.
+The **General** page covers how Waveform behaves day to day: your name, what happens at launch, screen reader support, editing defaults, metering, MIDI, mixing defaults, mouse behaviour, plugin windows, saving, and track inputs. Most of its settings are defaults for new clips, tracks and projects.
 
 ![](images/settings_general@2x.png)
 
@@ -630,6 +630,10 @@ Changes take effect immediately, but a *default* only affects things you create 
 **Upon launch reload edits**: When on, Waveform reopens the Edit tabs you had open last session. (Default: on)
 
 **Upon launch** (Choices: Go to the Projects tab, Go to the Settings tab, Go to the last viewed tab, Go to the welcome tab): Which tab Waveform shows right after it starts. (Default: Go to the welcome tab)
+
+### Accessibility
+
+**Screen reader support**: Lets screen readers such as VoiceOver and NVDA read the tracks and clips in an Edit, and has Waveform announce selections, transport changes and edits. It uses a little more CPU while a screen reader is running. See [Screen Readers and Keyboard Access](accessibility.md). (Default: off)
 
 ### Editing
 
