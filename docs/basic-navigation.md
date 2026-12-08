@@ -331,6 +331,17 @@ from Curve > Delete all points from the curve*. The same **Delete** menu
 can also delete only the points *within the marked region*, with an
 option to close the gap left behind.
 
+## Changing the Time Signature
+
+To change the time signature part-way through an Edit, right-click the
+Tempo track and choose **Insert time signature change**. The new time
+signature snaps to the nearest barline. Select it to set its values in
+the Actions panel.
+
+A time signature change always starts a new bar. When you drag one along
+the Tempo track, it moves from barline to barline of the time signature
+before it, so it can't land in the middle of a bar.
+
 ## Offsetting and Scaling the Tempo Curve
 
 

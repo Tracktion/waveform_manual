@@ -50,6 +50,26 @@ The panel works like any chat: type a request into the message box at the bottom
 
 While the assistant works, a step list in the conversation shows what it is doing. Its heading reads *Working*, *Choosing a model* or *Thinking*, and any step that takes more than a moment gets its own line with a running time, such as *Searching the manual*, *Running a script* or *Working on a Cmajor patch*. Only the latest five steps stay in view; click *+N earlier steps* to see the rest. When the reply is finished the list folds up into one line showing how long the turn took and how many steps failed, if any. Click it to open the list again.
 
+The assistant remembers which actions it took in its earlier replies in the same conversation, so you can refer back to them ("undo the reverb you added", "do the same on the bass track") and it knows what it did.
+
+While the panel has keyboard focus, Waveform's keyboard shortcuts keep working, so you can press Space to play or stop without clicking back into the Edit. Only the message box keeps the keys for itself while you are typing in it.
+
+### Attaching Audio
+
+You can give the assistant an audio file to work with, for example a reference track to compare your mix against, or a recording to turn into an instrument with [Sound Match](#sound-match). There are three ways to attach one:
+
+- Click the **Attach audio files** button (the paperclip, next to the message box) and choose one or more files.
+- Drop a file onto the panel from Finder or Explorer. The message box is highlighted while you drag over it. A file dropped this way can be up to 50 MB.
+- Drag an Audio clip from your Edit, or a sample from the Browser, onto the panel. A clip attaches its source file.
+
+Each attached file appears as a chip above the message box. Click the **x** on a chip to remove it before you send. The files are sent along with your next message, and the assistant can read them.
+
+![](images/ai-assistant-attach-audio@2x.png)
+
+*An audio file attached to a message, ready to send*
+
+The assistant can only open audio you have attached, files in your Project folder, its own renders, the source files of your clips and items from your library. If it asks for a file it can't open, attach it.
+
 You can also choose which AI model answers you. The **Model** selector below the message box lists the active profile's models by name, and then, underneath, the models from any other profile that's currently working, written as *profile: model*. For the **OpenAI API**, **Anthropic API** and **ChatGPT (Codex)** profiles the list shows every chat model your account can use, so new models appear as soon as they are released. Picking a model from another profile sends only this conversation there, without changing your active profile. Use this to ask one hard question of a cloud model while everything else stays local.
 
 The selector also includes an **Auto** option (the default), which lets Waveform pick a suitable model for each message automatically. When you choose a specific model instead, two more controls appear beside it so you can tune how the assistant responds:
@@ -100,6 +120,14 @@ When the assistant produces something you can use in your Edit (a MIDI sequence,
 
 If the assistant produces a script, the chip gives you the choice of running it straight away or saving it to your library to keep for later.
 
+## Approving and Undoing Changes
+
+Before the assistant runs a script that changes your project, Waveform shows *Allow the Assistant to change your project?* with the whole script. Click **Allow** to run it or **Don't Allow** to refuse. Scripts that only read your Edit run without asking, and so do scripts you run yourself.
+
+Tick **Don't ask again (you can change this in Settings > AI)** to stop being asked. To turn the question back on, switch on **Confirm Assistant Changes** on the *Settings > AI* page. (Default: on)
+
+Every script the assistant runs is one undo step, however many changes it makes, so one Undo (Cmd + Z / Ctrl + Z) takes the whole of it back. When the assistant edits the notes in a MIDI clip, any notes you have muted are kept.
+
 ## What the Assistant Can Do
 
 Beyond answering questions, the assistant can act on Waveform and your Edit for you. It can:
@@ -114,6 +142,8 @@ Beyond answering questions, the assistant can act on Waveform and your Edit for 
 - Read and write a persistent memory file so it can remember things across sessions.
 - Render your Edit and measure how it sounds. See [Checking Your Mix](#checking-your-mix) below.
 - Build Cmajor audio effects and instruments <span class="pro">PRO</span>, in Waveform Pro. See [Building Cmajor Plugins](#building-cmajor-plugins) below.
+- Build an instrument that sounds like a recording you give it <span class="pro">PRO</span>, in Waveform Pro. See [Sound Match](#sound-match) below.
+- Create and change extensions <span class="pro">PRO</span>, in Waveform Pro. See [Building Extensions](#building-extensions) below.
 
 ## Checking Your Mix
 
@@ -159,6 +189,64 @@ The assistant can look at the plugin views it builds when the model reads images
 
 Once a patch exists you can open and use it like any other Cmajor patch. It is listed in the **Project Cmajor Patches** folder of the plugin selector and the Browser, so you can add it to other tracks in the Project. See [Cmajor Patches](using-plugins.md#cmajor-patches).
 
+## Sound Match <span class="pro">PRO</span> { #sound-match }
+
+> 📝 **Edition:** Waveform Pro, on macOS (Apple Silicon) and Windows. It isn't available on Intel Macs or Linux.
+
+Sound Match builds a playable Cmajor instrument that sounds like a recording you give it, then adds controls for exploring the sounds around the match. It works best on single notes of synth sounds: basses, leads, plucks, pads, simple keys and percussion. Acoustic, sampled or heavily processed sounds come out as approximations, and the assistant tells you so up front.
+
+To match a sound:
+
+1. Attach a recording of a single note (see [Attaching Audio](#attaching-audio)), or select an Audio clip that holds one.
+2. Ask for an instrument, for example "make a synth that sounds like this" or "turn this bass into an instrument I can play".
+3. Wait while it works. The assistant measures the recording first and describes it in a sentence: the note, the shape of its envelope, whether it is bright or dull, and whether it is noisy or pure. It then builds a synth, plays it, compares the result with your recording and adjusts it, many hundreds of times over.
+4. Play the instrument it loads onto a track. Try the original note first.
+
+The whole match takes several minutes. For most synth sounds a first version is ready to play after about a minute, while the assistant carries on refining it. When it finishes, it tells you how close the match is, what still differs, and what each of the instrument's controls does. The patch is saved in the `cmajor-patches` folder of your Project like any other patch the assistant builds.
+
+> 📝 **Note:** Sound Match matches one note at a time. If your recording holds a chord, a melody, a loop or a full mix, the assistant explains this and asks for a single note instead. If the note you want is inside a longer part in your Edit, ask it to render just that note first. To play a chord with the matched sound, match one note of it, then play the chord on the instrument.
+
+### The Matched Instrument's Controls
+
+The instrument's window shows its controls in sections, with a keyboard underneath and a **Reset** button at the top that puts every control back to the match.
+
+![](images/ai-assistant-sound-match-instrument@2x.png)
+
+*An instrument built by Sound Match, with its macros, Morph and Source sections*
+
+**Macros**: Knobs named after what they do to the sound, each moving several of the synth's settings at once. Only the macros that make a difference to this particular sound appear. At the centre position each one leaves the sound as matched.
+
+- **Brightness**: How bright or dull the tone is.
+- **Bite**: How sharp the attack is.
+- **Body**: How long the note sustains and rings on.
+- **Air**: How breathy or noisy the tone is, against how pure.
+- **Motion**: How much vibrato, tremolo and sweep there is.
+- **Grit**: How rough, buzzy or metallic the tone is.
+
+**Morph X** and **Morph Y** (in the **Morph** section): Blend towards other good matches the search found along the way, for a related sound with a different flavour. Not every instrument has both.
+
+**Character** (0-2): Scales how far the macros and Morph move the sound away from the match. At 0 you hear the plain match whatever they are set to, and above 1 their changes are exaggerated. (Default: 1)
+
+**Variation** and **Seed** (in the **Vary** section): **Variation** sets how far to nudge the synth's settings away from the match at random, and **Seed** (0-99) picks which random variation you hear. Keep a **Seed** you like and the same variation comes back.
+
+**Synth**: Click this bar at the bottom to show the synth's own settings, starting at the values the match found. For the built-in Inspire synth, which the assistant uses for most synth sounds, they are grouped like a hardware synth's panel (**Osc A**, **Osc B / FM**, **Unison**, **Partials**, **Noise**, **Transient**, **Filter**, **Amp Envelope**, **LFO**). For other instruments they are in an **Advanced** section.
+
+### Layering the Original Recording
+
+The assistant offers to put your original recording inside the instrument as a layer, which adds a **Source** section:
+
+**Source Mix** (0-1): Blends the original recording in with the synth. Use it to add the real attack or texture of the recording on top of the synth. (Default: 0)
+
+**A/B Source**: Switches between the synth and the original recording on its own, so you can compare the two at the same note.
+
+The layer stores your recording inside the patch. Before you share the patch with anyone, ask the assistant to remove the source audio from it.
+
+## Building Extensions <span class="pro">PRO</span> { #building-extensions }
+
+> 📝 **Edition:** Waveform Pro.
+
+The assistant can write an extension for you, or change one it made earlier, from a description such as "make me an extension with a button that duplicates the selected track and mutes the original". Nothing it writes runs until you approve it: Waveform shows *Install extension?* (or *Update extension?*) with the extension's name, description and the permissions it asks for. Click **Install** to accept it or **Cancel** to throw it away. Once installed, the extension works like any other. See [Extensions](extensions.md).
+
 ## What the Assistant Can See
 
 To keep its help relevant to what you're doing, the assistant is given context about your Edit with each message. This typically includes the tempo and time signature, the key and scale, the Chord track's progression, arranger sections, whatever clip or plugin you currently have selected, and the contents of the Edit's **Info** field. This is why it can answer questions like "what key is this in?" or act on "the selected clip" without you having to spell everything out.
@@ -178,3 +266,7 @@ Privacy and cost both depend on which profile you have selected.
 > ⚠️ **Privacy:** With a cloud profile (**OpenAI API**, **Anthropic API** or **ChatGPT (Codex)**), each message you send, along with the Edit context described above (which can include notes on the selected clip, information about plugins, and the contents of the assistant's memory), is sent over the internet to that company. This data leaves your computer. Don't put anything in the chat, or in places the assistant can read, that you wouldn't be comfortable sending to them. With a profile pointing at a server on your own machine, none of this leaves your computer. The ChatGPT sign-in used by the **ChatGPT (Codex)** profile is only ever sent to ChatGPT, whatever server address a profile names.
 
 > ⚠️ **Cost:** The **OpenAI API** and **Anthropic API** profiles use your own API key, and those companies bill you directly for what you use, typically per amount of text processed. **ChatGPT (Codex)** draws on your existing ChatGPT subscription and its limits rather than a separate bill. A local model costs nothing per message. In none of these cases does Waveform run an AI service of its own or absorb the cost: whatever you use is between you and whoever provides it.
+
+## Moving On
+
+To let AI apps outside Waveform, such as Claude Code or Codex, work in your Edit, see [Agent Control](agent-control.md).

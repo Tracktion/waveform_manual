@@ -2,6 +2,82 @@
 
 This chapter lists what has changed in recent versions of Waveform, with links to the chapters that cover each feature in full.
 
+## Waveform 14.2
+
+### Extensions <span class="pro">PRO</span> { #extensions }
+
+> 📝 **Edition:** Waveform Pro.
+
+- **Extensions**: Add your own tools to Waveform, each built from a script with its own controls or web page. Extensions can sit in the Browser, the Extension panel at the bottom of the Edit window, the Extensions menu, right-click menus and the Actions panel, and can be given keyboard shortcuts. See [Extensions](extensions.md).
+- **Eleven built-in extensions**: Arpeggiator, Channel Strip, Chord Pad, Loudness, MIDI Tools, Mix Stage, Mixer Lite, Reference A/B, Score, Session Notes and Stem Export. See [Built-in Extensions](built-in-extensions.md).
+- **Score**: Shows a MIDI clip as sheet music that follows playback, and lets you write and edit its notes on the staff, with step input, drum staves, dynamics and chord symbols. Export the score as MusicXML or PDF.
+- **Chord Pad**: Pads for every chord in a key, which you can play and record, with voicings, velocity, strum, humanise, next-chord suggestions, settings for each pad and 8 memory slots.
+- **Playing from a MIDI keyboard**: Chord Pad and Arpeggiator can be played from a MIDI keyboard with the **MIDI** button in their panel. Arpeggiator can also audition its result on the clip's track without changing the clip.
+- **Mix Stage**: Your mix as a 3D stage of spheres. Drag tracks to change their pan and level, several at once, or drag up or down to tilt a track's tone, and right-click to send tracks to a reverb bus.
+- **Installing and sharing**: Drop a `.wfext` file on Waveform to install an extension, and share your own with **Export** on the Extensions page in Settings. See [Extensions](reference-settings.md#extensions).
+- **Permissions**: Each extension asks for the permissions it needs and runs only after you approve it. It asks again whenever its files change, needs your permission to read or write files outside the project's folder, and can't reach the internet.
+- **Built by the assistant**: The AI Assistant can create and edit extensions for you, and asks before installing them.
+
+### Sound Match <span class="pro">PRO</span> { #sound-match }
+
+> 📝 **Edition:** Waveform Pro. Runs on Apple Silicon Macs and Windows.
+
+- **Sound Match**: Give the AI Assistant a recording and it builds a Cmajor instrument that sounds like it, with controls for exploring the sounds around the match. See [Sound Match](ai-assistant.md#sound-match).
+
+### Agent Control
+
+- **Agent Control**: AI apps on your computer, such as Claude Code, Claude Desktop, Codex and other apps that support MCP, can work in Waveform. Turn it on in *Settings > AI*. See [Agent Control](agent-control.md).
+- **Connect Agents**: Buttons in *Settings > AI* set up Claude Code, Codex and Claude Desktop in one click. See [Connect Agents](reference-settings.md#connect-agents).
+- **Confirm Agent Changes**: Agents ask before changing your project, and each run is one undo step.
+- **Activity indicator**: An indicator next to the CPU meter shows when an agent is working and what it has run, and lets you stop it.
+- **Checking their work**: Agents can take pictures of extension panels, Cmajor plugin views and the Waveform window to check what they've done.
+
+### Scripting
+
+- **A bigger scripting API**: Macros, extensions and the assistant can play notes, set track inputs, polarity and automation mode, open and close plugin windows, and open file and folder choosers. See [JavaScript Programming](macros.md#javascript-programming).
+
+### AI Assistant
+
+- **Attaching audio**: Attach audio to a chat with the paperclip button, by dropping a file from Finder or Explorer, or by dragging in a clip or a sample from the Browser. See [The AI Assistant](ai-assistant.md).
+- **More it can do**: The assistant can arm tracks, duplicate tracks and plugins, set clip loops, offsets and time-stretch modes, clear a range and drive the clip launcher.
+- **One undo step**: A script the assistant runs is always one undo step.
+- **Muted notes kept**: Editing MIDI through the assistant no longer deletes muted notes.
+- **Shortcuts while chatting**: Keyboard shortcuts such as Space to play work while the assistant panel has focus, outside the message box.
+- **Remembering its work**: The assistant remembers which actions it took in earlier replies.
+
+### Plugins
+
+- **Plugin sandbox**: The sandbox is more stable, and its status menu shows why a sandboxed plugin crashed or failed to start. With sandboxing on, third-party plugins are sandboxed by default and Tracktion's own plugins load in Waveform, your choice for each plugin is kept, and plugins with ARA support are never sandboxed. See [Running Plugins in a Sandbox](using-plugins.md#running-plugins-in-a-sandbox).
+- **pluginval built in**: pluginval now comes with Waveform, so **Validate Selected** and **Validate File...** in *Settings > Plugins* work offline with nothing to download. See [Validating a Plugin](using-plugins.md#validating-a-plugin).
+- **Sandbox fixes**: Sandboxed plugins report their latency in time for renders, and typing MIDI into a sandboxed plugin's window no longer leaves a note hanging.
+
+### Accessibility
+
+- **Screen reader support**: Waveform works with screen readers such as VoiceOver and NVDA. Turn it on in *Settings > General* under **Accessibility**. Buttons, sliders and settings across the app are named and read out with their values. See [Screen Readers and Keyboard Access](accessibility.md).
+
+### Interface
+
+- **Link Heights**: A button in the Detail Editor lets the Track, Clip and Plugins tabs each keep their own height. See [Panel Height](detail-editor.md#panel-height).
+- **Extension panel** <span class="pro">PRO</span>: The eye button's panel can show and hide the Extension panel. See [The Extension Panel](detail-editor.md#the-extension-panel).
+- **Clip Pan**: The clip **Pan** control is hidden for clips where it has no effect, such as mono clips and clips with more than two channels. See [Clip Gain, Mute, & Pan](audio-clips-and-editing-audio.md#clip-gain-mute-pan).
+- **Time signature changes**: Dragging a time signature change on the Tempo track moves it between barlines, so it always starts a new bar. See [Changing the Time Signature](basic-navigation.md#changing-the-time-signature).
+
+### Playback
+
+- **Staying on the beat**: MIDI and beat-based audio stay on the beat when the tempo changes during playback, including in loops and the clip launcher.
+- **Performance**: Playback uses less CPU, with better use of multiple CPU cores, especially on Windows, and less work at clip loop boundaries and in warped sections. On Linux, audio threads use the highest real-time priority the system allows.
+- **Fixes**: Clips playing at a different speed no longer skip or glitch, time-stretched and warped beat-based clips no longer drop out where they loop, and adding or removing a plugin with latency during playback no longer clicks.
+
+### Projects
+
+- **Nested folder projects**: A folder-based project no longer lists the Edits and audio of projects in its subfolders as its own.
+
+### Languages
+
+- **Brazilian Portuguese**: Waveform's interface is now available in Brazilian Portuguese, listed as Portuguese. See [Language](reference-settings.md#language).
+
+This release also includes fixes to MIDI note editing in time signatures such as 6/8, clip positions in time signatures whose beat isn't a quarter note, renders after renaming an Edit, and gaps in clip launcher performance recordings.
+
 ## Waveform 14.1
 
 ### Rendering

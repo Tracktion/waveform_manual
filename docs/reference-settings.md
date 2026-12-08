@@ -18,7 +18,7 @@ This video walks through the settings on this page.
 
 **Language**: Sets the language used for Waveform's interface text. (Default: English)
 
-Several other languages are available. They're contributed and maintained by users, so coverage varies a little from one language to the next.
+The other languages are Chinese, French, German, Italian, Japanese, Korean, Portuguese (Brazilian Portuguese) and Spanish. They're contributed and maintained by users, so coverage varies a little from one language to the next.
 
 ### Look and Feel
 
@@ -1050,7 +1050,7 @@ These settings control how the plugin menu behaves when you add a plugin elsewhe
 
 > ⚠️ **Warning:** Both of these changes require you to quit and restart Waveform before they take effect.
 
-**Enable plugin sandboxing**: Runs plugins in a separate process from the main application, so a misbehaving plugin is less likely to crash Waveform. It adds some processing overhead, so leave it off for best performance and only turn it on if you have problematic plugins. With it enabled you can choose which plugins to sandbox using the **Sandbox** column in the list. (Default: disabled)
+**Enable plugin sandboxing**: Runs plugins in a separate process from the main application, so a misbehaving plugin is less likely to crash Waveform. It adds some processing overhead, so leave it off for best performance and only turn it on if you have problematic plugins. With it on, third-party plugins run in the sandbox and Tracktion's own plugins load in Waveform, and you can change this for any plugin in the **Sandbox** column of the list. Plugins with ARA support are never sandboxed. See [Running Plugins in a Sandbox](using-plugins.md#running-plugins-in-a-sandbox). (Default: disabled)
 
 > 📝 **Note:** After changing the sandboxing setting, close and reopen any open Edits for it to take effect.
 
@@ -1069,7 +1069,7 @@ The main table lists every registered plugin. Its columns are an icon, **Disable
 - **Path** is hidden at first. Right-click the column headers and choose it to show the location of each plugin file.
 - **Show**: Click the tick in this column to include or hide a plugin in the selector menus.
 - **Panel**: Tick a plugin here to make it available in the [Plugin panel](plugin-side-panel.md)'s picker.
-- **Sandbox**: When sandboxing is on, click here to run that plugin in a separate process.
+- **Sandbox**: A tick means the plugin runs in the sandbox while sandboxing is on. Third-party plugins are ticked to begin with and Tracktion's own plugins aren't. Click to change it; your choice for each plugin is kept. Built-in plugins, Cmajor patches and ARA plugins always load in Waveform.
 - **Image**: A camera icon here means a thumbnail exists; click it to preview the captured image.
 - **ARA**: A tick indicates the plugin supports ARA.
 - **Disabled**: A warning triangle appears here when a plugin has been switched off after crashing. Click it to re-enable the plugin.
@@ -1098,7 +1098,7 @@ Blacklisted plugins (ones that failed to initialise correctly) appear in red at 
 
 ### Validating Plugins
 
-Use these to check whether a plugin behaves correctly.
+Use these to check whether a plugin behaves correctly. They run pluginval, Tracktion's plugin validator, which comes with Waveform, so validation works offline with nothing to download. The result opens in a **Validation Report** window, which you can copy or save to send to the plugin's developer. See [Validating a Plugin](using-plugins.md#validating-a-plugin).
 
 **Validate Selected**: Validates the plugin currently selected in the list.
 
@@ -1238,7 +1238,7 @@ These settings only take effect while low latency mode is on, and you switch tha
 
 ## AI
 
-The AI page is where you switch on the AI Assistant, set up the profiles that tell Waveform which AI service to talk to, decide which model the assistant's auto mode reaches for, and open the files the assistant uses to remember things and extend itself. If you don't use the assistant, you can ignore this page. If you do, set it up here first.
+The AI page is where you switch on the AI Assistant, set up the profiles that tell Waveform which AI service to talk to, decide which model the assistant's auto mode reaches for, open the files the assistant uses to remember things and extend itself, and let AI apps on your computer work in Waveform through Agent Control. If you don't use AI, you can ignore this page. If you do, set it up here first.
 
 ![](images/settings_ai@2x.png)
 
@@ -1249,6 +1249,16 @@ The AI page is where you switch on the AI Assistant, set up the profiles that te
 **Enable AI Assistant**: Turns the AI Assistant panel on or off in the Browser. When this is on, the assistant becomes available as the **Assistant** tab of the Browser, where you can chat with it and ask it to help with your project. When it is off, the panel is hidden. (Default: on)
 
 > 📝 **Note:** Even with the assistant enabled, it can't respond until you have a profile that can connect (see below).
+
+**Confirm Assistant Changes**: Asks before the assistant runs a script that changes your project, and shows you the script. Scripts you run yourself are never asked about. (Default: on)
+
+### Agent Control
+
+Agent Control lets AI apps on your computer, such as Claude Code, Claude Desktop, Codex and other apps that support MCP, work in Waveform. It's available in every edition. See [Agent Control](agent-control.md).
+
+**Enable Agent Control**: Lets AI agents on this computer look up Waveform's scripting API and run scripts in Waveform. (Default: off)
+
+**Confirm Agent Changes**: Asks before an agent connected through Agent Control runs a script or uses an extension that changes your project. This is separate from **Confirm Assistant Changes**. (Default: on)
 
 ### Profiles
 
@@ -1340,6 +1350,28 @@ The assistant keeps a few things on disk so it can remember details between sess
 
 **Show Conversations**: Opens the folder where your saved assistant conversations are kept, so you can browse, back up, or revisit past chats.
 
+### Connect Agents
+
+Each button sets up one agent app to reach this copy of Waveform. **Enable Agent Control** still has to be on before the agent can connect.
+
+**Install for Claude Code** (button: Claude Code): Installs a skill that tells Claude Code how to reach Waveform. Start a new Claude Code session afterwards.
+
+**Install for ChatGPT Work** (button: ChatGPT Work): Installs a skill that ChatGPT Work and the Codex CLI use to reach Waveform.
+
+**Add to Claude Desktop** (button: Claude Desktop): Makes a Claude Desktop extension for Waveform and opens it in Claude Desktop, which asks you to install it.
+
+**Show MCP Settings** (button: Other apps): Shows the MCP server settings to add to ChatGPT or any other app that supports MCP.
+
 ### ⚡ Things to Watch Out For
 
 - **Removing a profile is permanent.** **Remove Permanently** deletes the profile and its settings outright; there's no undo, and any auto-mode tier pinned to it falls back to the active profile.
+
+## Extensions <span class="pro">PRO</span> { #extensions }
+
+> 📝 **Edition:** Waveform Pro.
+
+The **Extensions** page lists every extension installed in Waveform, the built-in ones and any you've added, and is where you approve, reload, export and remove them. Each extension has its own section with its description, the permissions it asks for and its status, such as **Running** or **Disabled**, plus an **Enabled** switch and a button to show its folder. An **Approve** button appears when an extension is waiting for your approval. Extensions you've installed also have **Export**, which saves them as a `.wfext` file to share, and **Remove**. Built-in extensions are marked *(built-in)*. At the top of the page, **Install from a .wfext file** installs an extension, **Installed extensions folder** shows where installed extensions live, and **Reload after editing files** reloads every extension from its files. See [Extensions](extensions.md) for the whole page and how extensions work.
+
+![](images/settings-extensions-page@2x.png)
+
+*Settings > Extensions*

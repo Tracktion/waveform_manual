@@ -23,6 +23,28 @@ or hide Content Editor** in *Settings > Keyboard Shortcuts*.
 
 *The Clip tab for a MIDI clip, with the Piano Roll and Pattern Generator buttons*
 
+## Panel Height
+
+The **Link Heights** button, at the bottom of the strip of **Track**,
+**Clip** and **Plugins** buttons, decides whether the three tabs share one
+height.
+
+- **Linked** (the button is lit): the tabs share one height, so resizing
+  the Detail Editor in one tab resizes it for all of them. This is the
+  default.
+- **Unlinked**: each tab keeps the height you drag it to. For example, keep
+  the Plugins tab short and the Track tab tall for editing notes. A tab
+  you haven't resized yet uses the shared height.
+
+Linking again gives all three tabs the height that's showing, so the
+panel doesn't jump. The heights are saved with the Edit and in view
+presets. The button is hidden while the Detail Editor is floating in its
+own window, as the window sets its height.
+
+![](images/detail-editor-link-heights@2x.png)
+
+*The Link Heights button below the Track, Clip and Plugins buttons*
+
 ## The Track Tab
 
 The Track tab shows the MIDI editor for all the MIDI clips on the
@@ -82,6 +104,27 @@ its modifiers as a row of panels you can open individually, so you can
 work on several of them at once. See
 [The Plugins Detail Editor](plugins-detail-editor.md) for the full
 chapter.
+
+## The Extension Panel <span class="pro">PRO</span> { #the-extension-panel }
+
+> 📝 **Edition:** Waveform Pro.
+
+Extensions that have a detail panel, such as Score, show in the Extension
+panel along the bottom of the Edit window, below the Detail Editor and a
+docked Mixer. To show or hide it, open the eye button's panel and click
+the extension button (its tooltip reads *Show/Hide the extension panel*).
+The button only appears when an installed extension has a detail panel.
+Showing the panel brings back the extension you last had in it.
+
+The selector at the top left of the panel chooses which extension it
+shows. The buttons at the top right float the panel in its own window
+(or dock it again) and close it. Drag the top edge of the panel to
+resize it. See [Extensions](extensions.md) and
+[Built-in Extensions](built-in-extensions.md).
+
+![](images/detail-editor-extension-panel@2x.png)
+
+*The Extension panel showing Score below the Detail Editor*
 
 ## Moving On
 

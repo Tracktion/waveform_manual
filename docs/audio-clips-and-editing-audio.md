@@ -299,14 +299,19 @@ thumbnail on the clip changes straight away to match.
 **Mute**: Click the **Mute** icon to silence the clip. The waveform
 thumbnail dims to grey.
 
-**Pan** (mono clips): Drag the **Pan** slider left or right to place
-the clip in the stereo field, or click it and type a value. Full left
-is -1.00, centred is 0, and full right is 1.00.
-
 **Pan** (stereo clips): On stereo Audio clips, **Pan** acts as a
-balance control. Slide it right and the left side gets quieter; slide
-it left and the right side gets quieter. At the extremes, the opposite
-side is silent. The waveform thumbnail updates to show the effect.
+balance control. Drag the slider, or click it and type a value: full
+left is -1.00, centred is 0, and full right is 1.00. Slide it right and
+the left side gets quieter; slide it left and the right side gets
+quieter. At the extremes, the opposite side is silent. The waveform
+thumbnail updates to show the effect.
+
+**Pan** is only shown for clips it has an effect on. Mono clips, a
+stereo file playing only one of its channels, and clips with more than
+two channels don't show it: pan them with the track's Volume & Pan
+instead. Clips that use an ARA plugin always show it. When you select
+several clips, it shows if at least one of them can be panned, and
+changing a clip's channels shows or hides it to match.
 
 **All Channels** (stereo clips): With one stereo clip selected, the
 Actions panel shows a channel button that reads **All Channels** while
@@ -314,8 +319,9 @@ both channels are on. Click it for a menu of the clip's channels, with
 the ones in use ticked, and choose a channel to turn it off or on.
 Choosing **Left**, for example, turns the left side off and the button
 then reads **Channels: Right**. This doesn't just mute the left side: it
-switches the clip to a mono version of the right side. The waveform
-thumbnail updates straight away to show this.
+switches the clip to a mono version of the right side, so the **Pan**
+control is hidden. The waveform thumbnail updates straight away to show
+this.
 
 ## Reversing Audio Clips
 

@@ -206,6 +206,79 @@ change **Open plugin windows by** under Plugin Windows on the
 
 *Setting to Open Plugins with a Single-click*
 
+## Running Plugins in a Sandbox
+
+The plugin sandbox runs third-party plugins in a separate process from
+Waveform. If a sandboxed plugin crashes or hangs, the sandbox goes down
+instead of Waveform, so you can save your work and carry on. The sandbox
+is available in every edition.
+
+To turn it on, open *Settings > Plugins* and turn on **Enable plugin
+sandboxing**, then close and reopen any open Edits. See
+[Plugin Management](reference-settings.md#plugin-management).
+
+With the sandbox on:
+
+- Third-party plugins run in the sandbox by default.
+- Tracktion's own plugins, including Waveform's built-in plugins, load
+  in Waveform itself.
+- Plugins with ARA support are never sandboxed, because ARA needs the
+  plugin to run inside Waveform. Cmajor patches aren't sandboxed either.
+- The **Sandbox** column in the plugin list in *Settings > Plugins*
+  shows which plugins run in the sandbox. Click a plugin's tick to change
+  it. Waveform remembers your choice for each plugin, so a rescan or an
+  update doesn't undo it.
+
+A sandboxed plugin's window is a separate window from Waveform's own, and
+it works like any other plugin window.
+
+### The Sandbox Status Button
+
+While the sandbox is available, a status button sits at the top right of
+the window, next to the CPU meter. It turns red when the sandbox has
+crashed or couldn't start. Click it for the **Plugin sandbox status**
+menu:
+
+- The heading shows whether the sandbox is **running**, **crashed**,
+  **failed to start**, **ready** (on, but no sandboxed plugin is loaded
+  yet) or **disabled**.
+- When the sandbox has crashed, timed out or failed to start, the line
+  under the heading says why.
+- **Running without realtime priority, so audio may glitch under load**
+  appears when the computer didn't give the sandbox realtime priority.
+- **Restart sandbox** starts the sandbox again, and every sandboxed
+  plugin reloads in it. While it is running, the same item reads **Kill
+  sandboxed plugins**, which stops the sandbox.
+
+![](images/using-plugins-sandbox-status-menu@2x.png)
+
+*The plugin sandbox status menu*
+
+When the sandbox has crashed, each sandboxed plugin's Actions panel
+shows *ERROR: Plugin sandbox crashed* with a button to restart the
+sandbox. If the same plugin keeps crashing it, remove that plugin, restart
+the sandbox and contact the plugin's developer.
+
+> 📝 **Note:** The sandbox can take a few seconds to start, especially
+the first time after you start your computer or on a busy machine.
+
+## Validating a Plugin
+
+If a plugin misbehaves, you can check it with pluginval, Tracktion's
+plugin validator, which comes with Waveform. Validation runs on your own
+computer and needs no internet connection or download.
+
+1. Open *Settings > Plugins*.
+2. Select the plugin in the list and click **Validate Selected**, or click
+   **Validate File...** and choose a plugin file on disk.
+3. When the validation finishes, a **Validation Report** window shows the
+   result. Use **Copy to Clipboard** or **Save to File** to send the
+   report to the plugin's developer.
+
+> 📝 **Note:** pluginval is included on macOS, Windows and 64-bit Intel
+Linux. Other Linux builds, such as Raspberry Pi, show *The plugin
+validator isn't included with this installation of Waveform*.
+
 ## Cmajor Patches
 
 Waveform can host Cmajor patches: audio effects and instruments written in
