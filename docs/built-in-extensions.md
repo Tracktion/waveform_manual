@@ -341,7 +341,7 @@ Mix Stage shows your mix as a 3D stage. Each track is a sphere: left to right by
 | Up and down (tone) | **Opt**, or **Shift + Cmd** | **Alt**, or **Ctrl + Shift** |
 
 - **Shift**-click or **Cmd**-click / **Ctrl**-click spheres to add them to the selection. Dragging then moves every selected sphere together.
-- Hover over a sphere, or select one, to see its name, pan, level and brightness at the top of the stage.
+- Hover over a sphere, or select one, to see its name, pan, level, brightness and reverb send at the bottom left of the stage.
 
 The legend in the corner shows the keys and colours for each direction. Where names would overlap, they are shown as one name with a count, such as "Drums +3".
 

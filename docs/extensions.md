@@ -88,9 +88,9 @@ A shortcut stays assigned while an extension is disabled or stopped. Using it th
 
 *Settings > Extensions* lists every installed extension, built-in ones included. Open it from the **Settings** tab, or choose *Extensions > Manage Extensions...*.
 
-![](images/extensions-settings-page@2x.png)
+![](images/settings-extensions-page@2x.png)
 
-*Settings > Extensions, with a built-in extension and an installed one awaiting approval*
+*Settings > Extensions, with the built-in extensions running*
 
 The three rows at the top apply to all extensions:
 
