@@ -21,6 +21,7 @@
 - [Stem Separation](stem-separation.md)
 - [Working With Loops](working-with-loops.md)
 - [Keyboard Shortcuts](keyboard-shortcuts.md)
+- [Screen Readers and Keyboard Access](accessibility.md)
 - [Recording Audio](recording-audio.md)
 - [Recording Overdubs](recording-overdubs.md)
 - [Clean-up Editing](clean-up-editing.md)
