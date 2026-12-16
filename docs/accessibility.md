@@ -20,7 +20,7 @@ The Edit tab is split into areas: the side panel you have open in the Browser (f
 - Inside an area, **Tab** and **Shift + Tab** move from control to control.
 - **Return** or **Space** presses the focused control, and the arrow keys change a focused value such as a slider or a number.
 
-> 💡 **Tip:** F6 used to be the shortcut for **Rescale all tracks to fit on-screen**. That command is now on **Option + Z / Alt + Z** in the default key mappings. The Legacy and Alternative key mapping presets keep it on F6.
+> 💡 **Tip:** F6 used to be the shortcut for **Fit tracks vertically**. That command is now on **Option + Z / Alt + Z** in the default key mappings. The Legacy and Alternative key mapping presets keep it on F6.
 
 ## Tracks and Clips
 
