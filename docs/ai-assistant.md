@@ -56,7 +56,7 @@ While the panel has keyboard focus, Waveform's keyboard shortcuts keep working, 
 
 ### Attaching Audio
 
-You can give the assistant an audio file to work with, for example a reference track to compare your mix against, or a recording to turn into an instrument with [Sound Match](#sound-match). There are three ways to attach one:
+You can give the assistant an audio file to work with, for example a reference track to compare your mix against. There are three ways to attach one:
 
 - Click the **Attach audio files** button (the paperclip, next to the message box) and choose one or more files.
 - Drop a file onto the panel from Finder or Explorer. The message box is highlighted while you drag over it. A file dropped this way can be up to 50 MB.
@@ -142,7 +142,6 @@ Beyond answering questions, the assistant can act on Waveform and your Edit for 
 - Read and write a persistent memory file so it can remember things across sessions.
 - Render your Edit and measure how it sounds. See [Checking Your Mix](#checking-your-mix) below.
 - Build Cmajor audio effects and instruments <span class="pro">PRO</span>, in Waveform Pro. See [Building Cmajor Plugins](#building-cmajor-plugins) below.
-- Build an instrument that sounds like a recording you give it <span class="pro">PRO</span>, in Waveform Pro. See [Sound Match](#sound-match) below.
 - Create and change extensions <span class="pro">PRO</span>, in Waveform Pro. See [Building Extensions](#building-extensions) below.
 
 ## Checking Your Mix
@@ -188,58 +187,6 @@ A custom UI fills the plugin window and scales with it. If a custom UI can't loa
 The assistant can look at the plugin views it builds when the model reads images. On a profile you have added yourself, such as a local model, turn on **Model Reads Images** in *Settings > AI* only if the model is a vision model; a model that can't read images rejects them.
 
 Once a patch exists you can open and use it like any other Cmajor patch. It is listed in the **Project Cmajor Patches** folder of the plugin selector and the Browser, so you can add it to other tracks in the Project. See [Cmajor Patches](using-plugins.md#cmajor-patches).
-
-## Sound Match <span class="pro">PRO</span> { #sound-match }
-
-> 📝 **Edition:** Waveform Pro, on macOS (Apple Silicon) and Windows. It isn't available on Intel Macs or Linux.
-
-Sound Match builds a playable Cmajor instrument that sounds like a recording you give it, then adds controls for exploring the sounds around the match. It works best on single notes of synth sounds: basses, leads, plucks, pads, simple keys and percussion. Acoustic, sampled or heavily processed sounds come out as approximations, and the assistant tells you so up front.
-
-To match a sound:
-
-1. Attach a recording of a single note (see [Attaching Audio](#attaching-audio)), or select an Audio clip that holds one.
-2. Ask for an instrument, for example "make a synth that sounds like this" or "turn this bass into an instrument I can play".
-3. Wait while it works. The assistant measures the recording first and describes it in a sentence: the note, the shape of its envelope, whether it is bright or dull, and whether it is noisy or pure. It then builds a synth, plays it, compares the result with your recording and adjusts it, many hundreds of times over.
-4. Play the instrument it loads onto a track. Try the original note first.
-
-The whole match takes several minutes. For most synth sounds a first version is ready to play after about a minute, while the assistant carries on refining it. When it finishes, it tells you how close the match is, what still differs, and what each of the instrument's controls does. The patch is saved in the `cmajor-patches` folder of your Project like any other patch the assistant builds.
-
-> 📝 **Note:** Sound Match matches one note at a time. If your recording holds a chord, a melody, a loop or a full mix, the assistant explains this and asks for a single note instead. If the note you want is inside a longer part in your Edit, ask it to render just that note first. To play a chord with the matched sound, match one note of it, then play the chord on the instrument.
-
-### The Matched Instrument's Controls
-
-The instrument's window shows its controls in sections, with a keyboard underneath and a **Reset** button at the top that puts every control back to the match.
-
-![](images/ai-assistant-sound-match-instrument@2x.png)
-
-*An instrument built by Sound Match, with its macros, Morph and Source sections*
-
-**Macros**: Knobs named after what they do to the sound, each moving several of the synth's settings at once. Only the macros that make a difference to this particular sound appear. At the centre position each one leaves the sound as matched.
-
-- **Brightness**: How bright or dull the tone is.
-- **Bite**: How sharp the attack is.
-- **Body**: How long the note sustains and rings on.
-- **Air**: How breathy or noisy the tone is, against how pure.
-- **Motion**: How much vibrato, tremolo and sweep there is.
-- **Grit**: How rough, buzzy or metallic the tone is.
-
-**Morph X** and **Morph Y** (in the **Morph** section): Blend towards other good matches the search found along the way, for a related sound with a different flavour. Not every instrument has both.
-
-**Character** (0-2): Scales how far the macros and Morph move the sound away from the match. At 0 you hear the plain match whatever they are set to, and above 1 their changes are exaggerated. (Default: 1)
-
-**Variation** and **Seed** (in the **Vary** section): **Variation** sets how far to nudge the synth's settings away from the match at random, and **Seed** (0-99) picks which random variation you hear. Keep a **Seed** you like and the same variation comes back.
-
-**Synth**: Click this bar at the bottom to show the synth's own settings, starting at the values the match found. For the built-in Inspire synth, which the assistant uses for most synth sounds, they are grouped like a hardware synth's panel (**Osc A**, **Osc B / FM**, **Unison**, **Partials**, **Noise**, **Transient**, **Filter**, **Amp Envelope**, **LFO**). For other instruments they are in an **Advanced** section.
-
-### Layering the Original Recording
-
-The assistant offers to put your original recording inside the instrument as a layer, which adds a **Source** section:
-
-**Source Mix** (0-1): Blends the original recording in with the synth. Use it to add the real attack or texture of the recording on top of the synth. (Default: 0)
-
-**A/B Source**: Switches between the synth and the original recording on its own, so you can compare the two at the same note.
-
-The layer stores your recording inside the patch. Before you share the patch with anyone, ask the assistant to remove the source audio from it.
 
 ## Building Extensions <span class="pro">PRO</span> { #building-extensions }
 

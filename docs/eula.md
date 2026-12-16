@@ -1,6 +1,6 @@
 # End User License Agreement { #eula }
 
-This is the licence agreement that covers your use of Waveform. You agree to it when you install Waveform, and Waveform shows it again the first time it runs.
+This is the licence agreement that covers your use of Waveform. You agree to it when you install Waveform, and Waveform shows it again the first time it runs. To read it again later, choose *Help > About Waveform* and click **Show License Agreement**.
 
 **TRACKTION SOFTWARE CORPORATION END USER LICENSE AGREEMENT**
 

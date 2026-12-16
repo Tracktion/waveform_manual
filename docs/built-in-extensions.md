@@ -524,7 +524,7 @@ To pin to-dos to a position:
 
 Click the position on a pinned item to move the cursor back there.
 
-> 📝 **Note:** The notes are kept by Waveform on this computer, not in the Edit file, so they don't travel with an Edit you copy to another computer.
+> 📝 **Note:** The notes are saved in the Edit, so they go with it when you archive the project, share it or open it on another computer.
 
 ## Stem Export
 
@@ -564,7 +564,7 @@ To export stems:
 - **Keys 1 to 7 belong to Chord Pad while it has the keyboard focus.** They play pads, so Waveform's own shortcuts on those keys don't work until you click elsewhere.
 - **Auditioning needs the transport stopped.** Arpeggiator's **Audition** plays on the clip's track, so the clip itself would be heard too while the song plays.
 - **Stem Export's folder choice doesn't last.** A folder outside the project that you chose in an earlier session has to be chosen again before Stem Export can write to it; it asks when it needs to.
-- **Settings in extensions aren't in the Edit.** Score's per-clip settings, Session Notes and Mix Stage's record of its EQs are kept by Waveform on this computer. The notes themselves, the EQs and the sends are in the Edit as usual.
+- **Extension data is saved in the Edit but isn't undone.** Session Notes, Score's per-clip settings, Mix Stage's record of its EQs and what Reference A/B, Stem Export, Loudness and Mixer Lite remember about an Edit go with the Edit, but **Undo** doesn't change them. Save the Edit to keep them. Chord Pad's settings and Score's zoom are kept on this computer and are the same in every Edit.
 
 ## Moving On
 

@@ -17,12 +17,8 @@ This chapter lists what has changed in recent versions of Waveform, with links t
 - **Installing and sharing**: Drop a `.wfext` file on Waveform to install an extension, and share your own with **Export** on the Extensions page in Settings. See [Extensions](reference-settings.md#extensions).
 - **Permissions**: Each extension asks for the permissions it needs and runs only after you approve it. It asks again whenever its files change, needs your permission to read or write files outside the project's folder, and can't reach the internet.
 - **Built by the assistant**: The AI Assistant can create and edit extensions for you, and asks before installing them.
-
-### Sound Match <span class="pro">PRO</span> { #sound-match }
-
-> 📝 **Edition:** Waveform Pro. Runs on Apple Silicon Macs and Windows.
-
-- **Sound Match**: Give the AI Assistant a recording and it builds a Cmajor instrument that sounds like it, with controls for exploring the sounds around the match. See [Sound Match](ai-assistant.md#sound-match).
+- **Data saved in the Edit**: Session Notes, Score, Mix Stage, Reference A/B, Stem Export, Loudness and Mixer Lite keep what they remember about an Edit in the Edit, so it goes with the project when it's archived, shared or opened on another computer.
+- **Undo and edit keys in extension pages**: **Cmd + Z / Ctrl + Z**, copy, cut, paste and select all work in extension pages such as Score, and keys a page doesn't use go to Waveform.
 
 ### Agent Control
 

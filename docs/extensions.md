@@ -179,6 +179,10 @@ Built-in extensions come approved with Waveform.
 
 Each thing you do with an extension is a single undo step, however many changes it makes. Humanising a whole MIDI clip with MIDI Tools, for example, is undone with one **Cmd + Z / Ctrl + Z**. Extensions only reading your Edit (updating a meter or a list of tracks) don't add anything to the undo history.
 
+An extension can also keep its own data, such as notes or settings, in the Edit, so it is saved with the Edit and goes with it to another computer. That data isn't part of the undo history, so undoing something else never removes it.
+
+In an extension with a web page, such as Score or Session Notes, **Cmd + Z / Ctrl + Z** and **Shift + Cmd + Z / Ctrl + Y** go to the page first. Anything the page doesn't use itself goes to Waveform, so they undo and redo your Edit. While you are typing in a text box, they undo your typing instead. Copy, cut, paste and select all work the same way: in a text box or on selected text they act on the text.
+
 ## When an Extension Stops Responding
 
 If an extension keeps Waveform busy for too long at once (about a quarter of a second of its own work), Waveform stops it so the app doesn't freeze. Time it spends waiting for you in a dialog, or waiting for a render or analysis to finish, doesn't count.
