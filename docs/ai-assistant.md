@@ -100,6 +100,12 @@ When the assistant produces something you can use in your Edit (a MIDI sequence,
 
 If the assistant produces a script, the chip gives you the choice of running it straight away or saving it to your library to keep for later.
 
+## Approving Changes
+
+Before the assistant runs a script that changes your project, Waveform shows *Allow the Assistant to change your project?* with the whole script. Click **Allow** to run it or **Don't Allow** to refuse. Scripts that only read your Edit run without asking, and so do scripts you run yourself.
+
+To stop being asked, switch off **Confirm Assistant Changes** on the *Settings > AI* page. (Default: on)
+
 ## What the Assistant Can Do
 
 Beyond answering questions, the assistant can act on Waveform and your Edit for you. It can:
