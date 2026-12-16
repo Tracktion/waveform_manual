@@ -1250,6 +1250,8 @@ The AI page is where you switch on the AI Assistant, set up the profiles that te
 
 > 📝 **Note:** Even with the assistant enabled, it can't respond until you have a profile that can connect (see below).
 
+**Confirm Assistant Changes**: Asks before the assistant runs a script that changes your project, and shows you the script. Scripts you run yourself are never asked about. (Default: on)
+
 ### Profiles
 
 A profile is a named connection to an AI service: where to send messages, how to authorise them, and which models are on offer. Waveform ships with three built-in profiles, and you can add your own for any OpenAI-compatible server, including one running on your own computer.

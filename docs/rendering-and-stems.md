@@ -284,6 +284,12 @@ reverb-tailed bar into a usable loop instead of one that stutters at the loop
 point. It forces **Remove Silence at Start/End** off, since trimming would undo
 the effect. (Default: off)
 
+**Include Master Plugins**: Puts the rendered tracks, stems or clips through the
+master plugins and master volume. Leave it off for renders that come back into
+the Edit, or they would go through the master twice. A render of the whole mix
+always goes through the master, so the row only appears in Advanced mode and
+for the selected-clips ranges. (Default: off)
+
 ### Tags
 
 Tags are the track information a music player shows: title, artist, album and so
@@ -429,6 +435,10 @@ and appends the one you pick:
 | `$bitdepth` | The bit depth (dropped from a MIDI render's name) |
 | `$date` | Today's date, e.g. 29Jul2026 |
 | `$time` | The time of the render, e.g. 140233 |
+| `$dd` | The day of the month, as two digits |
+| `$mm` | The month, as two digits |
+| `$yy` | The year, as two digits |
+| `$yyyy` | The year, as four digits |
 | `$index` | The file's position in the batch |
 
 So a pattern of `$edit - $track` gives *My Song - Bass.wav*, *My Song -
@@ -442,6 +452,15 @@ work too, as aliases for `$edit`, `$track` and `$date`.
 Under the Name row is the list of files the render will write, headed *Will
 write one file:* or *Will write 22 files:*. It updates as you change anything
 above it.
+
+**Overwrite Existing Files**: Replaces files already in the folder that have
+the same names, rather than numbering the new ones past them, so a batch you
+export again keeps its names. It only applies to renders to a file: a render
+brought back into the Edit is never written over an earlier one.
+(Default: off)
+
+> 💡 **Tip:** `$yyyy-$mm-$dd` puts the date first with leading zeros, so files
+> sort in date order.
 
 **Add to Library**: Adds each finished file to your loop library so you can
 search for it and use it in other projects. Audio formats only. (Default: off)
@@ -692,11 +711,12 @@ Actions panel) to render its arrangement. See
 *Marked Region* without having set one, the dialog warns you that the whole Edit
 will be rendered instead.
 
-**Generated names never overwrite; a name you chose might.** Names built from a
-pattern are made unique against each other and against what's already on disk,
-so a second batch lands beside the first rather than on top of it. A file name
-you typed yourself can collide, and when it does you get an *Overwrite Files?*
-confirmation listing exactly which files would be replaced.
+**Generated names never overwrite unless you ask; a name you chose might.**
+Names built from a pattern are made unique against each other and against
+what's already on disk, so a second batch lands beside the first rather than on
+top of it. Tick **Overwrite Existing Files** to replace the first batch instead.
+A file name you typed yourself can collide, and when it does you get an
+*Overwrite Files?* confirmation listing exactly which files would be replaced.
 
 ![](images/rendering_8@2x.png)
 

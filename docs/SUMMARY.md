@@ -67,3 +67,4 @@
 - [The Arranger Track](arranger-track.md)
 - [Clip Launcher](clip-launcher.md)
 - [Reference: Settings](reference-settings.md)
+- [End User License Agreement](eula.md)
