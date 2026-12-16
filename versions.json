@@ -1,5 +1,12 @@
 [
   {
+    "version": "14.1.27",
+    "title": "14.1.27",
+    "aliases": [
+      "latest"
+    ]
+  },
+  {
     "version": "14.1.22-beta",
     "title": "14.1.22 (Public Beta)",
     "aliases": []
@@ -7,8 +14,6 @@
   {
     "version": "14.0.50",
     "title": "14.0.50",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   }
 ]
