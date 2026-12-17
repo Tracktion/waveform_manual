@@ -6,6 +6,8 @@ An extension is a small tool that adds its own controls to Waveform: a chord pad
 
 Waveform comes with eleven built-in extensions, described in [Built-in Extensions](built-in-extensions.md). You can also install extensions other people have shared, and have the AI Assistant build new ones for you.
 
+> 📝 **Note:** Extensions are in beta. Tracktion doesn't check extensions made by other people, so the dialog you see before installing one is the only check there is. See [Installing an Extension](#installing-an-extension).
+
 ## What an Extension Is
 
 An extension is a folder of files: a script that does the work, a description of where it appears, and the list of permissions it needs. Its controls come in one of two kinds:
@@ -14,6 +16,8 @@ An extension is a folder of files: a script that does the work, a description of
 - A **web** extension draws its own page, which allows anything from a score to a 3D view of your mix. Web extensions can't reach the internet.
 
 An extension can put itself in several places at once. Where it appears is up to the extension, so a simple command might only add a right-click menu item, while something like a mixer gets a panel of its own.
+
+The built-in extensions are shown in the language you've chosen for Waveform. Any text that hasn't been translated yet stays in English. An extension made by someone else is translated only if its author included your language.
 
 ## Where Extensions Appear
 
@@ -107,7 +111,9 @@ Below them, each extension has a heading with its name and version (built-in ext
 | Running | The extension is loaded and working. |
 | Waiting for you to approve its permissions | It's installed but hasn't been approved, or its files have changed since you approved it. Click its **Approve** button. |
 | Disabled | You've switched it off with its **Enabled** switch. |
-| Stopped because it took too long to respond | Waveform stopped it because it held the app up. See [When an Extension Stops Responding](#when-an-extension-stops-responding). |
+| Stopped because it took too long to respond, or because it kept opening dialogs | Waveform stopped it. See [When Waveform Stops an Extension](#when-waveform-stops-an-extension). |
+| Switched off because Waveform stopped while loading it | Waveform closed unexpectedly while the extension was loading. Switch it on to try again. |
+| Not loaded: Waveform was started with Shift held | Your own extensions are left out of this session. Restart Waveform to load them. |
 | Needs Waveform [version] or later | It was written for a newer version of Waveform. |
 | Not available in this edition | Extensions need Waveform Pro. |
 | Not running | It's enabled but not loaded for some other reason. |
@@ -124,14 +130,16 @@ Each extension has these controls beside its description. The buttons carry the 
 
 **Show [name] Folder**: Opens the extension's own folder, where its files are.
 
+**Copy [name] Log**: Copies the extension's recent messages and errors, to send to its author or paste into a chat with the assistant. Shown only when the extension has logged something.
+
 The page checks the Extensions folder each time you open it, so an extension copied into the folder by hand shows up there, waiting for approval.
 
 ## Installing an Extension
 
 Extensions are shared as `.wfext` files. To install one:
 
-1. Drag the `.wfext` file onto the Waveform window, or choose *Extensions > Install Extension...* (or click **Install Extension...** in *Settings > Extensions*) and pick the file.
-2. Read the **Install extension?** dialog. It shows the extension's name, version and author, its description, and the list of things it asks to do.
+1. Double-click the `.wfext` file, or drag it onto the Waveform window. You can also choose *Extensions > Install Extension...* (or click **Install Extension...** in *Settings > Extensions*) and pick the file.
+2. Read the **Install extension?** dialog. It shows the extension's name, version, author and id, then the list of things it asks to do. The author's own description comes after that, in quotes.
 3. Click **Install** to install it and let it run, or **Cancel** to leave everything as it was.
 
 When it's installed, a message confirms it and the extension appears wherever it places itself: in the Extensions tab, the Extensions menu, or the right-click menus.
@@ -142,9 +150,9 @@ If you already have the extension, the dialog is titled **Update extension?** an
 
 *The Install extension? dialog, listing what the extension asks to do*
 
-> ⚠️ **Warning:** Extensions run scripts on your computer. Only install ones from people you trust, and read the permission list before you click **Install**.
+> ⚠️ **Warning:** Extensions run scripts on your computer, and nobody has checked the ones other people share. The name, author and description are whatever the author typed. Only install extensions from people you trust, and read the permission list before you click **Install**.
 
-A file that isn't a valid extension, is too large, or uses the same id as a built-in extension is refused with a message saying why.
+A file that isn't a valid extension or is too large is refused with a message saying why. So is one whose id starts with `com.tracktion` or `com.waveform`, as those are kept for the extensions that come with Waveform.
 
 ## Permissions
 
@@ -183,11 +191,22 @@ An extension can also keep its own data, such as notes or settings, in the Edit,
 
 In an extension with a web page, such as Score or Session Notes, **Cmd + Z / Ctrl + Z** and **Shift + Cmd + Z / Ctrl + Y** go to the page first. Anything the page doesn't use itself goes to Waveform, so they undo and redo your Edit. While you are typing in a text box, they undo your typing instead. Copy, cut, paste and select all work the same way: in a text box or on selected text they act on the text.
 
-## When an Extension Stops Responding
+## When Waveform Stops an Extension
 
-If an extension keeps Waveform busy for too long at once (about a quarter of a second of its own work), Waveform stops it so the app doesn't freeze. Time it spends waiting for you in a dialog, or waiting for a render or analysis to finish, doesn't count.
+Waveform stops an extension that gets in your way:
 
-A stopped extension's panel says "stopped because it took too long to respond", and its status in *Settings > Extensions* says the same. It stays stopped until you click **Reload Extensions** there. If it keeps happening, the extension has a fault: ask whoever made it, or ask the AI Assistant to look at its log (see below).
+- **It keeps Waveform busy for too long.** The limit is about a quarter of a second of the extension's own work, or 5 seconds for a whole action including the work it asks Waveform to do. Waiting for you in a dialog, for a render or analysis, or for a plugin or file to load doesn't count.
+- **It keeps opening dialogs.** More than 8 in 10 seconds stops it.
+
+A stopped extension's panel and its status in *Settings > Extensions* say why. It stays stopped until you click **Reload Extensions** there. If it keeps happening, the extension has a fault: click its **Copy Log** button and send the log to whoever made it, or ask the AI Assistant to look at it (see below).
+
+Every dialog an extension opens is headed with the word Extension and its name, so you can tell it from one of Waveform's own.
+
+### If Waveform Won't Start Properly
+
+Hold **Shift** while Waveform starts to leave out the extensions you've installed for that session. The built-in ones still load. You can then disable or remove the one causing trouble in *Settings > Extensions*, and restart Waveform to load the rest.
+
+If Waveform closes unexpectedly while it's loading one of your extensions, it switches that extension off the next time it starts and tells you. Switch it on again in *Settings > Extensions* to give it another try.
 
 ## Exporting and Sharing an Extension
 
@@ -217,6 +236,8 @@ If an extension isn't working, ask the assistant to check it: it can read the ex
 
 Other AI apps on your computer, such as Claude Code or Codex, can build and update extensions in the same way through Agent Control, and you approve their extensions with the same dialog. See [Agent Control](agent-control.md).
 
+To write one yourself, see [Writing Extensions](writing-extensions.md).
+
 ## ⚡ Things to Watch Out For
 
 - **Editing an extension's files by hand stops it.** Any change to its files means it needs approving again. Click **Reload Extensions** after editing, then **Approve...**.
@@ -226,4 +247,4 @@ Other AI apps on your computer, such as Claude Code or Codex, can build and upda
 
 ## Moving On
 
-For what each built-in extension does, see [Built-in Extensions](built-in-extensions.md). For working with the assistant in general, see [The AI Assistant](ai-assistant.md).
+For what each built-in extension does, see [Built-in Extensions](built-in-extensions.md). To make your own by hand, see [Writing Extensions](writing-extensions.md). For working with the assistant in general, see [The AI Assistant](ai-assistant.md).

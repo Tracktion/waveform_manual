@@ -62,6 +62,7 @@
 - [Macros](macros.md)
 - [Extensions](extensions.md)
 - [Built-in Extensions](built-in-extensions.md)
+- [Writing Extensions](writing-extensions.md)
 - [The AI Assistant](ai-assistant.md)
 - [Agent Control](agent-control.md)
 - [Visual Plugin Selector](visual-plugin-selector.md)

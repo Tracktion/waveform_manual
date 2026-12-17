@@ -112,7 +112,7 @@ While the song is playing, arpeggios step in time with it. When it's stopped, th
 
 ## Channel Strip
 
-Channel Strip shows the controls for one track in the Browser: level, pan, mute and solo, record arm, polarity, automation mode, its plugins and its sends. It follows the track you select, so you can keep it open while you work in the arrangement.
+Channel Strip shows the controls for one track in the Browser: level, pan, mute and solo, record arm, polarity, automation mode, its plugins and its sends. It follows the track you select, so you can keep it open while you work in the arrangement. In a thin Browser the controls are stacked in one column, with the plugins at the top and the fader at the bottom.
 
 ![](images/built-in-extensions-channel-strip@2x.png)
 
@@ -146,6 +146,7 @@ The **Plug-ins** list shows the track's plugins in order, with a count of how ma
 - Click its name to select it in Waveform.
 - Click the window button on the right to open the plugin's window.
 - Drag a row by its grip to move the plugin to a new place in the chain. With a name focused, **Alt + Up** or **Alt + Down** moves it one place.
+- Click **×** on a row to remove the plugin from the track, or press **Delete** or **Backspace** with its name focused. **Undo** brings it back.
 - Click **Add plug-in** to choose a plugin to add to the track.
 
 ### Sends
@@ -344,6 +345,13 @@ Mix Stage shows your mix as a 3D stage. Each track is a sphere: left to right by
 - Hover over a sphere, or select one, to see its name, pan, level, brightness and reverb send at the bottom left of the stage.
 
 The legend in the corner shows the keys and colours for each direction. Where names would overlap, they are shown as one name with a count, such as "Drums +3".
+
+### Moving Tracks from the Keyboard
+
+Each track on the stage can take keyboard focus. Click in the stage, then press **Tab** until the track's name shows at the bottom left.
+
+- **Left** and **Right** pan the track, and **Up** and **Down** change its level by 1 dB. Hold **Shift** for finer steps.
+- **Return** or **Space** selects the track.
 
 ### Looking Around
 

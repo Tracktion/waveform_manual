@@ -19,6 +19,14 @@ This chapter lists what has changed in recent versions of Waveform, with links t
 - **Built by the assistant**: The AI Assistant can create and edit extensions for you, and asks before installing them.
 - **Data saved in the Edit**: Session Notes, Score, Mix Stage, Reference A/B, Stem Export, Loudness and Mixer Lite keep what they remember about an Edit in the Edit, so it goes with the project when it's archived, shared or opened on another computer.
 - **Undo and edit keys in extension pages**: **Cmd + Z / Ctrl + Z**, copy, cut, paste and select all work in extension pages such as Score, and keys a page doesn't use go to Waveform.
+- **Public beta**: Extensions are in beta and are labelled that way in Settings. The install dialog lists what an extension may do before the author's own description. See [Installing an Extension](extensions.md#installing-an-extension).
+- **Opening `.wfext` files**: Double-click a `.wfext` file to install it.
+- **Getting back in**: Hold **Shift** while Waveform starts to leave out the extensions you've installed. See [If Waveform Won't Start Properly](extensions.md#if-waveform-wont-start-properly).
+- **Why an extension stopped**: Settings says why Waveform stopped an extension, and a **Copy Log** button copies its messages.
+- **Writing your own**: A new chapter shows how to write an extension by hand, with two complete examples. See [Writing Extensions](writing-extensions.md).
+- **In your language**: Built-in extensions are shown in Waveform's language, and authors can translate their own.
+- **Channel Strip**: Remove a plugin with the **×** on its row.
+- **Keyboard and screen readers**: Score and Mix Stage can be used from the keyboard and describe themselves to screen readers. See [The AI Assistant and Extensions](accessibility.md#the-ai-assistant-and-extensions).
 
 ### Agent Control
 
