@@ -112,11 +112,11 @@ While the song is playing, arpeggios step in time with it. When it's stopped, th
 
 ## Channel Strip
 
-Channel Strip shows the controls for one track in the Browser: level, pan, mute and solo, record arm, polarity, automation mode, its plugins and its sends. It follows the track you select, so you can keep it open while you work in the arrangement.
+Channel Strip shows the controls for one track in the Browser: level, pan, mute and solo, record arm, polarity, automation mode, its plugins and its sends. It follows the track you select, so you can keep it open while you work in the arrangement. In a thin Browser the controls are stacked in one column, with the fader at the bottom.
 
 ![](images/built-in-extensions-channel-strip@2x.png)
 
-*Channel Strip showing a vocal track with its plugins and a reverb send*
+*Channel Strip showing a vocal track with its picture, plugins and a reverb send*
 
 ### Track Controls
 
