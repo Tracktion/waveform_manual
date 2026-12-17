@@ -73,6 +73,11 @@ Most third-party plugins draw their own windows, which screen readers often can'
 
 The [AI Assistant](ai-assistant.md) and extensions with their own pages work with screen readers: their controls are named, and the Assistant reads each finished reply once.
 
+Two of the [built-in extensions](built-in-extensions.md) that draw pictures also describe them:
+
+- **Score**: The score reads its clip, track and length, and the cursor, selection and notes you write are announced as you work with its keys. See [Editing Notes](built-in-extensions.md#editing-notes).
+- **Mix Stage**: Each track on the stage is a button that reads its name, pan and level. The arrow keys move it, and the new pan or level is read out. See [Moving Tracks from the Keyboard](built-in-extensions.md#moving-tracks-from-the-keyboard).
+
 The **Ask the Assistant** command opens the Assistant with keyboard focus in its message box. It has no default shortcut; assign one in `Settings > Keyboard Shortcuts`.
 
 ## Changing the Shortcuts
