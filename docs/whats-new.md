@@ -49,7 +49,7 @@ This chapter lists what has changed in recent versions of Waveform, with links t
 
 ### Accessibility
 
-- **Screen reader support**: Waveform works with screen readers such as VoiceOver and NVDA. Turn it on in *Settings > General* under **Accessibility**. Buttons, sliders and settings across the app are named and read out with their values. See [Screen Readers and Keyboard Access](accessibility.md).
+- **Screen reader support**: Waveform works with screen readers such as VoiceOver and NVDA. It turns on automatically while a screen reader is running, and **Cmd + Option + F6 / Ctrl + Alt + F6** turns it on or off. Buttons, sliders and settings across the app are named and read out with their values. See [Screen Readers and Keyboard Access](accessibility.md).
 
 ### Interface
 

@@ -4,13 +4,15 @@ Waveform works with screen readers such as VoiceOver on macOS and NVDA on Window
 
 ## Turning On Screen Reader Support
 
-Open `Settings > General` and, under **Accessibility**, turn on **Screen reader support**.
+Screen reader support turns itself on while VoiceOver, NVDA, JAWS or Narrator is running, so there is nothing to set up. If your screen reader is already running when Waveform opens, support is on from the start; if you start or stop it later, Waveform follows.
 
-**Screen reader support**: Lets screen readers read the tracks and clips in an Edit, draws a focus outline around the control that has keyboard focus, and has Waveform announce selections, transport changes and edits. (Default: off)
+To turn it on or off yourself from anywhere in Waveform, press **Cmd + Option + F6 / Ctrl + Alt + F6**, or choose `View > Screen reader support`. Waveform says "Screen reader support on" or "off", and keeps your choice instead of following the screen reader. To make it follow again, set it back to **Automatic** in `Settings > General`, under **Accessibility**.
+
+**Screen reader support** (Choices: Automatic, On, Off): Lets screen readers read the tracks and clips in an Edit, draws a focus outline around the control that has keyboard focus, and has Waveform announce selections, transport changes and edits. **Automatic** turns it on only while a screen reader is running. (Default: Automatic)
 
 Most of the app's controls, such as buttons, sliders, menus and the Settings pages, are named for screen readers whether or not this setting is on. The setting adds the Edit itself: tracks, clips, notes and automation points.
 
-> 📝 **Note:** A screen reader asks the app about everything on screen many times a second, so with the setting on, Waveform uses more CPU while a screen reader is running. With no screen reader running, the difference is small. If you don't use a screen reader, leave it off.
+> 📝 **Note:** A screen reader asks the app about everything on screen many times a second, so with the setting on, Waveform uses more CPU while a screen reader is running. With no screen reader running, the difference is small. If you don't use a screen reader, leave it on **Automatic**, which keeps it off.
 
 ## Moving Between Areas
 
