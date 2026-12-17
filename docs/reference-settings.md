@@ -633,7 +633,7 @@ Changes take effect immediately, but a *default* only affects things you create 
 
 ### Accessibility
 
-**Screen reader support**: Lets screen readers such as VoiceOver and NVDA read the tracks and clips in an Edit, and has Waveform announce selections, transport changes and edits. It uses a little more CPU while a screen reader is running. See [Screen Readers and Keyboard Access](accessibility.md). (Default: off)
+**Screen reader support** (Choices: Automatic, On, Off): Lets screen readers such as VoiceOver and NVDA read the tracks and clips in an Edit, and has Waveform announce selections, transport changes and edits. **Automatic** turns it on only while a screen reader is running. It uses a little more CPU while a screen reader is running. See [Screen Readers and Keyboard Access](accessibility.md). (Default: Automatic)
 
 ### Editing
 
