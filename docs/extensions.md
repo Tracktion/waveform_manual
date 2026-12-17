@@ -236,6 +236,8 @@ If an extension isn't working, ask the assistant to check it: it can read the ex
 
 Other AI apps on your computer, such as Claude Code or Codex, can build and update extensions in the same way through Agent Control, and you approve their extensions with the same dialog. See [Agent Control](agent-control.md).
 
+To write one yourself, see [Writing Extensions](writing-extensions.md).
+
 ## ⚡ Things to Watch Out For
 
 - **Editing an extension's files by hand stops it.** Any change to its files means it needs approving again. Click **Reload Extensions** after editing, then **Approve...**.
@@ -245,4 +247,4 @@ Other AI apps on your computer, such as Claude Code or Codex, can build and upda
 
 ## Moving On
 
-For what each built-in extension does, see [Built-in Extensions](built-in-extensions.md). For working with the assistant in general, see [The AI Assistant](ai-assistant.md).
+For what each built-in extension does, see [Built-in Extensions](built-in-extensions.md). To make your own by hand, see [Writing Extensions](writing-extensions.md). For working with the assistant in general, see [The AI Assistant](ai-assistant.md).

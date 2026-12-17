@@ -23,6 +23,7 @@ This chapter lists what has changed in recent versions of Waveform, with links t
 - **Opening `.wfext` files**: Double-click a `.wfext` file to install it.
 - **Getting back in**: Hold **Shift** while Waveform starts to leave out the extensions you've installed. See [If Waveform Won't Start Properly](extensions.md#if-waveform-wont-start-properly).
 - **Why an extension stopped**: Settings says why Waveform stopped an extension, and a **Copy Log** button copies its messages.
+- **Writing your own**: A new chapter shows how to write an extension by hand, with two complete examples. See [Writing Extensions](writing-extensions.md).
 - **In your language**: Built-in extensions are shown in Waveform's language, and authors can translate their own.
 - **Channel Strip**: Remove a plugin with the **×** on its row.
 - **Keyboard and screen readers**: Score and Mix Stage can be used from the keyboard and describe themselves to screen readers. See [The AI Assistant and Extensions](accessibility.md#the-ai-assistant-and-extensions).
